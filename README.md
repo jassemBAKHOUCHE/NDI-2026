@@ -1,7 +1,7 @@
 # Mémoire vive : musée des réussites de l'Humanité, 2006–2046
 
 Équipe :  Les poulettes
-USMB
+
 
 Projet de la Nuit de l'Info 2026 : un musée en ligne, présenté pour le défi
 « Le dRAMe de la pénurie » (image Docker la plus petite possible).
