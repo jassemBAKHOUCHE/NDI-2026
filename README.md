@@ -52,10 +52,10 @@ les connexions de plus de 10 secondes et s'arrête dès `docker stop`.
 
 | Élément | Taille |
 |---|---|
-| `index.html` | 4 176 octets |
-| Page compressée (`gzip -9nc` sous Alpine) | 1 950 octets |
-| Binaire (`s`, serveur et page sous Alpine) | 2 444 octets |
-| Image Docker (`overlay2`, `docker build --provenance=false`) | 2,44 ko |
+| `index.html` | 5 026 octets |
+| Page compressée (`gzip -9nc` sous Alpine) | 2 193 octets |
+| Binaire (`s`, serveur et page sous Alpine) | 2 687 octets |
+| Image Docker (`overlay2`, `docker build --provenance=false`) | 2,69 ko |
 
 Mesures vérifiées avec `docker build --provenance=false -t musee .` et `docker image ls musee` (pilote `overlay2`). La taille affichée peut varier selon le pilote de stockage (`containerd` ajoute des métadonnées) :
 
