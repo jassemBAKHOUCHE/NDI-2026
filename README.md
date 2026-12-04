@@ -8,6 +8,12 @@ Projet de la Nuit de l'Info 2026 : un musée en ligne, présenté pour le défi
 
 ## Lancer le projet
 
+Depuis le registre public :
+
+    docker run --rm -p 8080:8080 ghcr.io/jassembakhouche/ndi-2026:latest
+
+Ou en construisant localement :
+
     docker build --provenance=false -t musee .
     docker run --rm -p 8080:8080 musee
 
@@ -99,3 +105,9 @@ légèrement différentes. La taille affichée dépend du mode de stockage :
 | `s.asm` | Le serveur |
 | `Dockerfile` | Compression, assemblage et image finale |
 | `main.py` | Expérience d'image minimale |
+## Démonstration de P = NP
+
+1. **Cas algébrique** : `P = NP ⇔ P(1 - N) = 0 ⇔ P = 0` ou `N = 1`. CQFD.
+2. **Cas général (théorème de Fermat, version pénurie de RAM)** : nous avons découvert une démonstration véritablement merveilleuse de `P = NP`, mais cette image Docker est trop petite pour la contenir.
+
+*(Clin d'œil également glissé à l'étage 2 du musée, année 2046.)*
