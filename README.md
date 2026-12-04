@@ -72,7 +72,7 @@ Mesures vérifiées avec `docker build --provenance=false -t musee .` et `docker
 | Texte sans accents | Écartée : français et accessibilité dégradés |
 | WebAssembly, unikernel | Écartées sans essai : un moteur ou un système en plus |
 | Code machine saisi à la main | Écartée : mêmes octets que l'assembleur |
-| Image écrite sans `docker build` | Expérience (`main.py`) |
+| Image écrite sans `docker build` | Écartée |
 
 ## Expérience : image écrite à la main
 
