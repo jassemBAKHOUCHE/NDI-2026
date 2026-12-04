@@ -74,18 +74,6 @@ Mesures vérifiées avec `docker build --provenance=false -t musee .` et `docker
 | Code machine saisi à la main | Écartée : mêmes octets que l'assembleur |
 | Image écrite sans `docker build` | Écartée |
 
-## Expérience : image écrite à la main
-
-`main.py` fabrique une image OCI sans les métadonnées ajoutées par
-`docker build`. Ce n'est **pas** la méthode principale. Avec containerd :
-
-    docker create --name extrait musee
-    docker cp extrait:/s ./s
-    docker rm extrait
-    python3 main.py
-    docker load -i main.tar
-    docker run --rm -p 8080:8080 main
-
 ## Limites
 
 - Toute adresse renvoie la même page.
