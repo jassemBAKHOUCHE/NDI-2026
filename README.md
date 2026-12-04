@@ -52,16 +52,12 @@ les connexions de plus de 10 secondes et s'arrête dès `docker stop`.
 
 | Élément | Taille |
 |---|---|
-| `index.html` | 7 250 octets |
-| Page compressée | 3 217 octets |
-| Binaire (serveur et page) | 3 711 octets |
-| Image, ancien stockage Docker (`overlay2`) | 3,71 ko |
-| Image, stockage containerd, `docker build` | 13,1 ko |
-| Image, stockage containerd, construite par `main.py` | 12,5 ko |
+| `index.html` | 4 176 octets |
+| Page compressée (`gzip -9nc` sous Alpine) | 1 950 octets |
+| Binaire (`s`, serveur et page sous Alpine) | 2 444 octets |
+| Image Docker (`overlay2`, `docker build --provenance=false`) | 2,44 ko |
 
-Mesures faites avec `docker image ls`, sur un binaire assemblé hors Docker puis
-copié dans `scratch`. Le `gzip` et le `nasm` d'Alpine peuvent donner des tailles
-légèrement différentes. La taille affichée dépend du mode de stockage :
+Mesures vérifiées avec `docker build --provenance=false -t musee .` et `docker image ls musee` (pilote `overlay2`). La taille affichée peut varier selon le pilote de stockage (`containerd` ajoute des métadonnées) :
 
     docker info -f '{{.Driver}} {{.DriverStatus}}'
 
