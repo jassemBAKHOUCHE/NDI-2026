@@ -18,7 +18,7 @@ Ou en construisant localement :
     docker run --rm -p 8080:8080 musee
 
 Puis ouvrir <http://localhost:8080>. Machine x86-64 (amd64) uniquement.
-La construction télécharge Alpine et NASM ; l'exécution n'a besoin d'aucun
+La construction télécharge Alpine, NASM et pigz ; l'exécution n'a besoin d'aucun
 accès à Internet.
 
 ## Le musée
@@ -34,7 +34,7 @@ le temps. Un seul étage est affiché à la fois.
 | 3 | À vous : des actions possibles dès maintenant |
 
 Les témoins et les événements des étages 1 et 2 sont **fictifs**. Chaque pièce
-part d'un fait réel, signalé par « Déjà vrai ».
+part d'un fait réel, signalé par « Already true ».
 
 ## Choix techniques
 
@@ -42,7 +42,7 @@ part d'un fait réel, signalé par « Déjà vrai ».
   CSS `:target` et `:has` (navigateurs récents).
 - **Aucune ressource externe** : polices du système, dessins en SVG.
 - **Serveur en assembleur** (`s.asm`), sans libc, avec un en-tête ELF écrit à la
-  main. La page, compressée en gzip, est intégrée au binaire.
+  main. La page, compressée en deflate, est intégrée au binaire.
 - **Image `scratch`** contenant un seul fichier, exécuté sans privilèges.
 
 Le serveur crée un processus par connexion, envoie la réponse en entier, coupe
@@ -52,10 +52,10 @@ les connexions de plus de 10 secondes et s'arrête dès `docker stop`.
 
 | Élément | Taille |
 |---|---|
-| `index.html` | 2 053 octets |
-| Page compressée (`gzip -9nc` sous Alpine) | 988 octets |
-| Binaire (`s`, serveur et page sous Alpine) | 1 482 octets |
-| Image Docker (`overlay2`, `docker build --provenance=false`) | 1,48 ko |
+| `index.html` | 4 509 octets |
+| Page compressée (`pigz -11 -z -c` sous Alpine) | 2 066 octets |
+| Binaire (`s`, serveur et page sous Alpine) | 2 470 octets |
+| Image Docker (`overlay2`, `docker build --provenance=false`) | 2,47 ko |
 
 Mesures vérifiées avec `docker build --provenance=false -t musee .` et `docker image ls musee` (pilote `overlay2`). La taille affichée peut varier selon le pilote de stockage (`containerd` ajoute des métadonnées) :
 
@@ -67,7 +67,7 @@ Mesures vérifiées avec `docker build --provenance=false -t musee .` et `docker
 |---|---|
 | Dessins SVG au trait | Retenue : principal gain sur la page |
 | `--provenance=false` | Retenue : environ 1,8 ko de moins (essai sur un prototype) |
-| HTML sur une ligne, balises facultatives | Écartée : une quarantaine d'octets, code moins lisible |
+| HTML sur une ligne, balises facultatives | Retenue : fichier plus court, gain faible après compression |
 | ASCII avec entités HTML | Écartée : plus lourd après compression |
 | Texte sans accents | Écartée : français et accessibilité dégradés |
 | WebAssembly, unikernel | Écartées sans essai : un moteur ou un système en plus |
