@@ -88,7 +88,6 @@ Mesures vérifiées avec `docker build --provenance=false -t musee .` et `docker
 | `index.html` | Le musée |
 | `s.asm` | Le serveur |
 | `Dockerfile` | Compression, assemblage et image finale |
-| `main.py` | Expérience d'image minimale |
 ## Démonstration de P = NP
 
 1. **Cas algébrique** : `P = NP ⇔ P(1 - N) = 0 ⇔ P = 0` ou `N = 1`. CQFD.
